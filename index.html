@@ -1,90 +1,72 @@
 <!DOCTYPE html>
 <html lang="es">
-
-<head>
-    <meta charset="utf-8">
-		<meta http-equiv="X-UA-Compatible" content="IE=edge">
-		<title></title>
-		<meta name="description" content="">
-		<meta name="viewport" content="width=device-width, initial-scale=1">
-		<link rel="stylesheet" href="style.css">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <title></title>
+    <meta name="description" content="" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="style.css" />
     <script src="scrip.js" defer></script>
-</head>
-<body>
+  </head>
+  <body>
     <div class="container">
-        <!-- Pantalla de Login -->
-        <div class="login-screen" id="loginScreen">
-            <h1>🏠 Gestor de Piso</h1>
-            <div class="login-form">
-                <div class="input-group">
-                    <label>Usuario</label>
-                    <input type="text" id="username" placeholder="Ingresa tu usuario">
-                </div>
-                <div class="input-group">
-                    <label>Contraseña</label>
-                    <input type="password" id="password" placeholder="Ingresa tu contraseña">
-                </div>
-                <button class="btn" onclick="login()">Iniciar Sesión</button>
-                <div class="error-message hidden" id="errorMessage">
-                    Usuario o contraseña incorrectos
-                </div>
-            </div>
+      <!-- Pantalla de Login -->
+      <div class="login-screen" id="loginScreen">
+        <h1>Gestor de Piso</h1>
+        <form id="loginForm" class="login-form" onsubmit="login(); return false;">
+          <div class="input-group">
+            <label>Usuario</label>
+            <input type="text" id="username" placeholder="Ingresa tu usuario" />
+          </div>
+          <div class="input-group">
+            <label>Contraseña</label>
+            <input
+              type="password"
+              id="password"
+              placeholder="Ingresa tu contraseña"
+            />
+          </div>
+          <button class="btn" type="submit">Iniciar Sesión</button>
+          <div class="error-message hidden" id="errorMessage">
+            Usuario o contraseña incorrectos
+          </div>
+        </form>
+      </div>
+
+      <!-- Pantalla Principal -->
+      <div class="app-screen" id="appScreen">
+        <div class="header">
+          <h1>Gestor de Piso</h1>
+          <button class="logout-btn" onclick="logout()">Cerrar Sesión</button>
         </div>
 
-        <!-- Pantalla Principal -->
-        <div class="app-screen" id="appScreen">
-            <div class="header">
-                <h1>🏠 Gestor de Piso</h1>
-                <button class="logout-btn" onclick="logout()">Cerrar Sesión</button>
-            </div>
-
-            <div class="tabs">
-                <div class="tab active" onclick="switchTab('compras')">🛒 Turnos de Compra</div>
-                <div class="tab" onclick="switchTab('productos')">📦 Productos a Comprar</div>
-                <div class="tab" onclick="switchTab('tareas')">📋 Tareas del Piso</div>
-            </div>
-
-            <div class="tab-content">
-                <!-- Sección de Compras -->
-                <div class="section active" id="compras">
-                    <h2>Turnos de Compra</h2>
-                    <div class="turn-order" id="turnOrder"></div>
-                    <button class="next-btn" onclick="nextTurn()">Siguiente Turno</button>
-                </div>
-
-                <!-- Sección de Productos -->
-                <div class="section" id="productos">
-                    <h2>Lista de Productos a Comprar</h2>
-                    <div class="task-list" id="productList"></div>
-                </div>
-
-                <!-- Sección de Tareas -->
-                <div class="section" id="tareas">
-                    <h2>Tareas del Piso</h2>
-                    <div class="task-list" id="taskList"></div>
-                    
-                    <div class="add-task-form">
-                        <h3>➕ Añadir Nueva Tarea</h3>
-                        <div class="form-group">
-                            <label>Nombre de la tarea</label>
-                            <input type="text" id="taskName" placeholder="Ej: Limpiar el baño">
-                        </div>
-                        <div class="form-group">
-                            <label>Asignar a</label>
-                            <select id="taskAssign">
-                                <option value="Adrian">Adrian</option>
-                                <option value="Yassin">Yassin</option>
-                                <option value="Moha">Moha</option>
-                                <option value="Paco">Paco</option>
-                            </select>
-                        </div>
-                        <button class="add-btn" onclick="addTask()">Añadir Tarea</button>
-                    </div>
-                </div>
-            </div>
+        <div class="tabs">
+          <div class="tab active" onclick="switchTab('productos')">
+            Productos a Comprar
+          </div>
+          <div class="tab" onclick="switchTab('semanal')">Turnos Semanales</div>
         </div>
+
+        <div class="tab-content">
+          <!-- Sección de Productos -->
+          <div class="section active" id="productos">
+            <h2>Lista de Productos a Comprar</h2>
+            <div class="task-list" id="productList"></div>
+          </div>
+
+            
+          <div class="section" id="semanal">
+            <h2>Turnos Semanales — Semana <span id="currentWeekNumber">-</span></h2>
+            <div class="schedule-wrapper">
+              <table class="schedule-table" id="scheduleTable">
+                <!-- filled by JS -->
+              </table>
+            </div>
+          </div>
+
+       
+      </div>
     </div>
-
-   
-</body>
+  </body>
 </html>
